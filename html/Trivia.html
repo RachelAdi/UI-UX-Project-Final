@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Luxury Bakery - Trivia</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Open+Sans:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <img src="../picture/confectionery.png" alt="Luxury Bakery Logo" />
+        <link
+          href="https://unpkg.com/aos@2.3.1/dist/aos.css"
+          rel="stylesheet"
+        />
+      </div>
+      <div class="burger" id="burger">&#9776;</div>
+      <nav>
+        <ul id="nav-links">
+          <li>
+            <a href="Home.html"><i class="fas fa-home"></i><span>Home</span></a>
+          </li>
+          <li>
+            <a href="Menu.html"
+              ><i class="fas fa-utensils"></i><span>Menu</span></a
+            >
+          </li>
+          <li>
+            <a href="Gallery.html"
+              ><i class="fas fa-image"></i><span>Gallery</span></a
+            >
+          </li>
+          <li>
+            <a href="Blog.html"><i class="fas fa-blog"></i><span>Blog</span></a>
+          </li>
+          <li>
+            <a href="About.html"
+              ><i class="fas fa-user"></i><span>About</span></a
+            >
+          </li>
+          <li>
+            <a href="Contact.html"
+              ><i class="fas fa-envelope"></i><span>Contact</span></a
+            >
+          </li>
+          <li>
+            <a href="FAQ.html"
+              ><i class="fas fa-question-circle"></i><span>FAQ</span></a
+            >
+          </li>
+          <li>
+            <a href="Trivia.html"
+              ><i class="fas fa-gamepad"></i><span>Trivia</span></a
+            >
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="fullpage-wrapper">
+      <section class="trivia-game">
+        <div class="trivia-container">
+          <h2>Luxury Bakery Trivia!</h2>
+          <div id="start-screen">
+            <p>Think you know everything about our bakery? Let’s find out!</p>
+            <button id="start-btn">Start Game</button>
+          </div>
+          <div id="question-container" style="display: none">
+            <p id="question">Question will appear here</p>
+            <div class="answers"></div>
+          </div>
+          <div id="score-container" style="display: none">
+            <h3>Your Score: <span id="score">0</span>/10</h3>
+            <p id="final-message">You did great!</p>
+            <button id="restart-btn">Play Again</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-container">
+        <div class="footer-section">
+          <h3>Fullstack Web Developer © 2025 Rachel Adi Lavon</h3>
+          <p>Building luxurious and elegant websites. All rights reserved.</p>
+        </div>
+        <div class="footer-section">
+          <h4>Learn More</h4>
+          <ul>
+            <li><a href="About.html">About</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Get In Touch</h4>
+          <ul>
+            <li><a href="Contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Stay Connected</h4>
+          <div class="social-icons">
+            <a href="Trivia.html" aria-label="Facebook"
+              ><i class="fab fa-facebook-f"></i
+            ></a>
+            <a href="Trivia.html" aria-label="Instagram"
+              ><i class="fab fa-instagram"></i
+            ></a>
+            <a href="Trivia.html" aria-label="Twitter"
+              ><i class="fab fa-twitter"></i
+            ></a>
+            <a href="Trivia.html" aria-label="YouTube"
+              ><i class="fab fa-youtube"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script>
+      const questions = [
+        {
+          question: "What is the name of our master chef?",
+          answers: [
+            { text: "Rachel Adi", correct: false },
+            { text: "Yarden Medina", correct: false },
+            { text: "Antoine Delacroix", correct: true },
+            { text: "Maya Levi", correct: false },
+          ],
+        },
+        {
+          question: "In which year was the bakery founded?",
+          answers: [
+            { text: "2020", correct: true },
+            { text: "2025", correct: false },
+            { text: "2018", correct: false },
+            { text: "2022", correct: false },
+          ],
+        },
+        {
+          question: "Which color represents our luxury theme?",
+          answers: [
+            { text: "Blue & White", correct: false },
+            { text: "Red & Pink", correct: false },
+            { text: "Black & Gold", correct: true },
+            { text: "Green & Brown", correct: false },
+          ],
+        },
+        {
+          question: "What is one of our signature desserts?",
+          answers: [
+            { text: "Donut", correct: false },
+            {
+              text: "Chocolate Croissant",
+              correct: true,
+            },
+            { text: "Bagel", correct: false },
+            { text: "Cupcake", correct: false },
+          ],
+        },
+        {
+          question: "Which dessert is perfect for a luxurious gift?",
+          answers: [
+            { text: "Macarons", correct: true },
+            { text: "Plain Bread", correct: false },
+            { text: "Toast", correct: false },
+            { text: "Pancakes", correct: false },
+          ],
+        },
+        {
+          question: "Which page can you visit to see our dessert photos?",
+          answers: [
+            { text: "Contact", correct: false },
+            { text: "Menu", correct: false },
+            { text: "Home", correct: false },
+            { text: "Gallery", correct: true },
+          ],
+        },
+        {
+          question: "Where can you find the recommended desserts?",
+          answers: [
+            { text: "About page", correct: false },
+            { text: "Contact page", correct: false },
+            { text: "On the Home page", correct: true },
+            { text: "Footer", correct: false },
+          ],
+        },
+        {
+          question: "What type of experience does our bakery offer?",
+          answers: [
+            { text: "Fast food", correct: false },
+            {
+              text: "Luxury and elegance",
+              correct: true,
+            },
+            { text: "Casual dining", correct: false },
+            { text: "Street food", correct: false },
+          ],
+        },
+        {
+          question: "Which social media can you find us on?",
+          answers: [
+            {
+              text: "All icons in the footer link to the start of the page",
+              correct: true,
+            },
+            {
+              text: "LinkedIn only",
+              correct: false,
+            },
+            {
+              text: "Instagram only",
+              correct: false,
+            },
+            { text: "Twitter only", correct: false },
+          ],
+        },
+        {
+          question: "What is our main goal for visitors?",
+          answers: [
+            {
+              text: "Sell coffee only",
+              correct: false,
+            },
+            {
+              text: "Offer discounts only",
+              correct: false,
+            },
+            {
+              text: "Enjoy luxury desserts and learn about us",
+              correct: true,
+            },
+            { text: "Display ads", correct: false },
+          ],
+        },
+      ];
+
+      let currentQuestionIndex = 0;
+      let score = 0;
+
+      const startBtn = document.getElementById("start-btn");
+      const startScreen = document.getElementById("start-screen");
+      const questionContainer = document.getElementById("question-container");
+      const scoreContainer = document.getElementById("score-container");
+      const questionEl = document.getElementById("question");
+      const answersEl = document.querySelector(".answers");
+      const scoreEl = document.getElementById("score");
+      const finalMessageEl = document.getElementById("final-message");
+      const restartBtn = document.getElementById("restart-btn");
+
+      function startGame() {
+        startScreen.style.display = "none";
+        questionContainer.style.display = "block";
+        scoreContainer.style.display = "none";
+        currentQuestionIndex = 0;
+        score = 0;
+        showQuestion();
+      }
+
+      function showQuestion() {
+        resetAnswers();
+        const currentQuestion = questions[currentQuestionIndex];
+        questionEl.textContent = currentQuestion.question;
+
+        currentQuestion.answers.forEach((answer) => {
+          const button = document.createElement("button");
+          button.classList.add("answer-btn");
+
+          const span = document.createElement("span");
+          span.textContent = answer.text;
+
+          button.appendChild(span);
+
+          button.dataset.correct = answer.correct;
+          button.addEventListener("click", selectAnswer);
+          answersEl.appendChild(button);
+        });
+      }
+
+      function resetAnswers() {
+        while (answersEl.firstChild) {
+          answersEl.removeChild(answersEl.firstChild);
+        }
+      }
+
+      function selectAnswer(e) {
+        const selectedButton = e.target.closest(".answer-btn");
+        const correct = selectedButton.dataset.correct === "true";
+        if (correct) score++;
+
+        currentQuestionIndex++;
+        if (currentQuestionIndex < questions.length) {
+          showQuestion();
+        } else {
+          showScore();
+        }
+      }
+
+      function showScore() {
+        document.getElementById("question-container").style.display = "none";
+        scoreContainer.style.display = "block";
+        scoreEl.textContent = score;
+
+        if (score === questions.length) {
+          finalMessageEl.textContent =
+            "Amazing! You're a luxury bakery expert! 🍰✨";
+        } else if (score >= questions.length / 2) {
+          finalMessageEl.textContent =
+            "Good job! Keep learning our sweet secrets! 🍩";
+        } else {
+          finalMessageEl.textContent =
+            "Oops! Try again and taste the luxury! 🍫";
+        }
+      }
+
+      restartBtn.addEventListener("click", startGame);
+      startBtn.addEventListener("click", startGame);
+    </script>
+    <script src="../script.js"></script>
+  </body>
+</html>
